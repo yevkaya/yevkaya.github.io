@@ -458,7 +458,7 @@ def fig11():
                 + T(x + (bw if kind != "ext" else 124) / 2, y + 35, subline, "pl-caps" + tc))
 
     # row 1: what runs today
-    o.append(box(xs[0], y1, "JAN", "assistant ‘Korkut’"))
+    o.append(box(xs[0], y1, "JAN", "local assistant"))
     o.append(box(xs[1], y1, "LLAMA.CPP", "built into Jan"))
     o.append(box(xs[2], y1, "MINISTRAL 3 3B", "GGUF · Q4_K_M"))
     for a, b in ((xs[0] + bw, xs[1]), (xs[1] + bw, xs[2])):

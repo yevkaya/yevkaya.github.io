@@ -53,8 +53,8 @@ projects = {
         actions='<p class="dialog-note">Full text available on request.</p>',
         schem=plates.fig10()),
     "local": dict(meta=("Personal project · Local AI", "2026—present"),
-        title="Korkut: A Fully Local Language-Model Assistant for Research",
-        abstract="Korkut is a self-hosted language-model assistant assembled from open components on an Arch Linux laptop. "
+        title="A Fully Local Language-Model Assistant for Research",
+        abstract="The assistant is self-hosted and assembled from open components on an Arch Linux laptop. "
                  "It is the first stage of a local research and coding agent for theoretical physics, designed to stay free, "
                  "vendor-independent and portable to a larger workstation.",
         facts=[("Objective", "A research assistant that runs entirely on my own hardware: no data leaves the machine, and no cloud service, API key or subscription is needed."),
