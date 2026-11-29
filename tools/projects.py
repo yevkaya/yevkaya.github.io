@@ -1,4 +1,4 @@
-"""Project dialog templates (copy + figure plates Fig. 7-10 from plates.py); spliced into index.html."""
+"""Project dialog templates (copy + figure plates Fig. 7-11 from plates.py); spliced into index.html."""
 import html, os, re
 import plates
 
@@ -52,6 +52,18 @@ projects = {
         tags=["Particle detection", "Scintillation", "Photomultiplier readout", "Signal electronics"],
         actions='<p class="dialog-note">Full text available on request.</p>',
         schem=plates.fig10()),
+    "local": dict(meta=("Personal project · Local AI", "2026—present"),
+        title="Korkut: A Fully Local Language-Model Assistant for Research",
+        abstract="Korkut is a self-hosted language-model assistant assembled from open components on an Arch Linux laptop. "
+                 "It is the first stage of a local research and coding agent for theoretical physics, designed to stay free, "
+                 "vendor-independent and portable to a larger workstation.",
+        facts=[("Objective", "A research assistant that runs entirely on my own hardware: no data leaves the machine, and no cloud service, API key or subscription is needed."),
+               ("System", "Ministral 3 3B Instruct, quantised to 4 bits (GGUF, Q4_K_M), runs through llama.cpp inside the Jan desktop app on an Intel i5-1340P with about 8 GB of RAM and no dedicated GPU; a custom system prompt defines the assistant."),
+               ("Knowledge base", "An Obsidian vault of plain Markdown notes on the thesis and on papers I have read, curated so that answers can be grounded in these sources through retrieval."),
+               ("Next steps", "Extending the retrieval prototype to the whole vault, persistent memory, terminal, Git and SSH tools for launching DMRG and Julia jobs on the LMU workstation, and LoRA fine-tuning at a later stage.")],
+        tags=["Local LLM deployment", "llama.cpp · GGUF", "Model quantisation", "Retrieval-augmented generation", "Linux"],
+        actions='<p class="dialog-note">Ongoing personal project.</p>',
+        schem=plates.fig11()),
 }
 
 def template(key, p):

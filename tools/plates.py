@@ -1,4 +1,4 @@
-"""Figure plates for the dialogs (Fig. 3-10), in the visual language of Fig. 1.
+"""Figure plates for the dialogs (Fig. 3-11), in the visual language of Fig. 1.
 
 Every plate has the same anatomy as the hero figures: a header (boxed FIG number, title, italic context), the drawing,
 a legend row and a source note.  The drawings share one vocabulary with Fig. 1:
@@ -438,6 +438,72 @@ def fig10():
                  "Fig. 10: signal chain of the cosmic-muon scintillation detector.")
 
 
+# ================================================================ Fig. 11: the local language-model assistant
+# Turquoise = what runs today, gold = prototype or planned, ivory dotted = outside the laptop.  The dashed turquoise
+# outline is the laptop itself: everything inside it runs locally.
+def fig11():
+    W_, H_ = 600, 400
+    o = []
+    o.append(panel(14, 18, "(a)", "LOCAL STACK", "one CPU-only laptop · nothing leaves the machine"))
+    o.append('<rect class="pl-ol" x="14" y="40" width="430" height="288" rx="10"/>')
+    bw, bh = 116, 48
+    xs = (30, 172, 314)
+    y1, y2 = 104, 200
+
+    def box(x, y, head, subline, kind=""):
+        cls = {"": "pl-box", "dev": "pl-box pl-box-dev", "ext": "pl-box pl-box-ext"}[kind]
+        tc = {"": "", "dev": " pl-goldt", "ext": " pl-ivt"}[kind]
+        return (f'<rect class="{cls}" x="{x}" y="{y}" width="{bw if kind != "ext" else 124}" height="{bh}" rx="3"/>'
+                + T(x + (bw if kind != "ext" else 124) / 2, y + 21, head, "pl-cap" + tc)
+                + T(x + (bw if kind != "ext" else 124) / 2, y + 35, subline, "pl-caps" + tc))
+
+    # row 1: what runs today
+    o.append(box(xs[0], y1, "JAN", "assistant ‘Korkut’"))
+    o.append(box(xs[1], y1, "LLAMA.CPP", "built into Jan"))
+    o.append(box(xs[2], y1, "MINISTRAL 3 3B", "GGUF · Q4_K_M"))
+    for a, b in ((xs[0] + bw, xs[1]), (xs[1] + bw, xs[2])):
+        o.append(arrow((a + 2, y1 + bh / 2), (b - 3, y1 + bh / 2), "pl-signal", 4.6))
+    o.append(circled((xs[0] + 6, y1 - 21), 1) + callout(xs[0] + 18, y1 - 18, "INTERFACE", "desktop app"))
+    o.append(circled((xs[1] + 6, y1 - 21), 2) + callout(xs[1] + 18, y1 - 18, "RUNTIME", "CPU inference"))
+    o.append(circled((xs[2] + 6, y1 - 21), 3) + callout(xs[2] + 18, y1 - 18, "MODEL", "open weights · Apache 2.0"))
+    # row 2: knowledge base (exists), adaptation and tools (planned)
+    o.append(box(xs[0], y2, "OBSIDIAN VAULT", "thesis · papers · memory"))
+    o.append(box(xs[1], y2, "LORA", "fine-tuning", "dev"))
+    o.append(box(xs[2], y2, "SHELL · GIT · SSH", "via function calling", "dev"))
+    mid = lambda x: x + bw / 2
+    o.append(arrow((mid(xs[0]), y2 - 2), (mid(xs[0]), y1 + bh + 3), "pl-dev", 4.6, "pl-tip-dev"))
+    o.append(T(mid(xs[0]) + 6, (y1 + bh + y2) / 2 + 3, "retrieval · prototype", "pl-caps pl-goldt", "start"))
+    o.append(arrow((mid(xs[1]), y2 - 2), (mid(xs[1]), y1 + bh + 3), "pl-dev", 4.6, "pl-tip-dev"))
+    o.append(T(mid(xs[1]) + 6, (y1 + bh + y2) / 2 + 3, "adapter", "pl-caps pl-goldt", "start"))
+    o.append(arrow((mid(xs[2]), y1 + bh + 2), (mid(xs[2]), y2 - 3), "pl-dev", 4.6, "pl-tip-dev"))
+    o.append(T(mid(xs[2]) + 6, (y1 + bh + y2) / 2 + 3, "tool calls", "pl-caps pl-goldt", "start"))
+    yc = y2 + bh + 23
+    o.append(circled((xs[0] + 6, yc - 3), 4) + callout(xs[0] + 18, yc, "KNOWLEDGE BASE", "curated Markdown notes"))
+    o.append(circled((xs[1] + 6, yc - 3), 5) + callout(xs[1] + 18, yc, "ADAPTATION", "later stage", cls="pl-goldt"))
+    o.append(circled((xs[2] + 6, yc - 3), 6) + callout(xs[2] + 18, yc, "AGENT TOOLS", "planned", cls="pl-goldt"))
+    # the laptop itself
+    o.append(callout(30, 306, "ARCH LINUX LAPTOP", "Intel i5-1340P · ≈ 8 GB RAM · no dedicated GPU", cls="pl-ivt"))
+    # outside the laptop: no cloud service; the LMU workstation over SSH (planned)
+    ex = 462
+    o.append(box(ex, y1, "CLOUD APIs", "not used", "ext"))
+    o.append(L((ex + 62 - 28, y1 + 18.5), (ex + 62 + 28, y1 + 18.5), "pl-strike"))
+    o.append(callout(ex + 6, y1 - 18, "NO CLOUD", "no API key · no subscription", cls="pl-ivt"))
+    o.append(box(ex, y2, "LMU WORKSTATION", "DMRG · Julia jobs", "ext"))
+    o.append(arrow((xs[2] + bw + 2, y2 + bh / 2), (ex - 3, y2 + bh / 2), "pl-dev", 4.6, "pl-tip-dev"))
+    o.append(T((xs[2] + bw + ex) / 2, y2 + bh / 2 - 7, "SSH", "pl-cap pl-goldt pl-hl"))
+    o.append(callout(ex + 6, yc, "REMOTE COMPUTE", "planned", cls="pl-goldt"))
+    o.append(L((14, 352), (586, 352), "pl-rule"))
+    o.append(T(14, 374, "A 4-bit quantised 3B model fits in the laptop’s memory and runs on its CPU through llama.cpp, without any network service;", "pl-ts", "start"))
+    o.append(T(14, 389, "retrieval over the notes is at prototype stage, while agent tools, remote jobs and LoRA adaptation are planned (gold).", "pl-ts", "start"))
+    stage = svg_wrap(W_, H_, "".join(o), "Architecture of the local assistant: the Jan desktop app, the llama.cpp runtime and the quantised "
+                     "Ministral 3 3B model on one laptop, an Obsidian knowledge base for retrieval, and planned LoRA adaptation, agent tools "
+                     "and SSH access to the LMU workstation")
+    return plate(11, "local", "Local Assistant Stack", "llama.cpp · 4-bit open weights · CPU only", stage,
+                 [("outline", "runs locally"), ("flow", "working pipeline"), ("dev", "prototype or planned"), ("base", "external system")],
+                 "Personal project (2026–present); runtime, interface and model weights are open-source or open-weight.",
+                 "Fig. 11: architecture of the local language-model assistant.")
+
+
 # ================================================================ card thumbnails: ink drawings of each plate on the paper cards
 def _hexpts(cx, cy, r):
     return [(cx + r * math.cos(math.radians(90 + 60 * k)), cy + r * math.sin(math.radians(90 + 60 * k))) for k in range(6)]
@@ -477,6 +543,13 @@ def thumb(key):
         o.append(f'<rect class="cf-ink" x="62" y="29" width="22" height="14" rx="3"/>')
         o.append(L((56, 36), (62, 36), "cf-ink"))
         o.append(PL([(88, 30), (95, 30), (98, 31), (101, 52), (104, 38), (108, 32), (116, 30)], "cf-key"))
+    elif key == "local":
+        o.append('<rect class="cf-key-l" x="4" y="8" width="84" height="48" rx="7"/>')
+        for x in (12, 38, 64):
+            o.append(f'<rect class="cf-core" x="{x}" y="20" width="16" height="11" rx="1.5"/>')
+        o.append(L((28, 25.5), (38, 25.5), "cf-key") + L((54, 25.5), (64, 25.5), "cf-key"))
+        o.append(L((20, 42.4), (20, 31.6), "cf-gold-l") + C((20, 45), 2.6, "cf-dot"))
+        o.append(PL([(72, 31.6), (72, 45), (109, 45)], "cf-gold") + C((112, 45), 3, "cf-dot"))
     elif key == "theory":
         h = _hexpts(60, 32, 24)
         o.append(PL(h, "cf-ink", closed=True))
@@ -504,7 +577,7 @@ def thumb(key):
         o.append(f'<rect class="cf-core" x="51" y="27" width="18" height="10" rx="1"/>')
     return f'<svg viewBox="0 0 120 64" aria-hidden="true" focusable="false">{"".join(o)}</svg>'
 
-CARD_FIG = {"theory": 3, "computation": 4, "ai": 5, "industry": 6, "msc": 7, "heat": 8, "bsc": 9, "muon": 10}
+CARD_FIG = {"theory": 3, "computation": 4, "ai": 5, "industry": 6, "msc": 7, "heat": 8, "bsc": 9, "muon": 10, "local": 11}
 def card_fig(key):
     return (f'<span class="card-fig" aria-hidden="true">{thumb(key)}'
             f'<span class="card-fig-n">Fig.&#8201;{CARD_FIG[key]}</span></span>')
@@ -519,7 +592,7 @@ def splice_cards(site_dir):
         h, n = re.subn(r'(<button class="profile-card[^"]*" type="button" data-profile="%s".*?<span class="profile-card-link">.*?</span></span>)' % key,
                        lambda m: m.group(1) + card_fig(key), h, count=1, flags=re.S)
         assert n == 1, key
-    for key in ("msc", "heat", "bsc", "muon"):
+    for key in ("msc", "heat", "bsc", "muon", "local"):
         h, n = re.subn(r'(data-project="%s".*?<span class="project-open">.*?</span></span>)' % key,
                        lambda m: m.group(1) + card_fig(key), h, count=1, flags=re.S)
         assert n == 1, key

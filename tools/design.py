@@ -481,6 +481,9 @@ __FIG1_KEYFRAMES__
 .cf-tipk { fill: #1f8f89; }
 .project-body, .profile-card { padding-bottom: max(clamp(32px, 4vw, 52px), 104px); }
 @media (max-width: 560px) { .card-fig svg { width: 96px; height: 51px; } }
+/* an odd last project card spans the full row, so the grid ends without a gap */
+.project-list > .project:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.project-list > .project:last-child:nth-child(odd) .project-body { min-height: 0; }
 /* ---------- v8: Fig. 2 legend in the language of Fig. 1 ---------- */
 .ads-legend { justify-content: center; gap: 0.5em 1.4em; margin-top: 1.4cqi; flex-wrap: wrap; }
 .ads-lg-plane { fill: rgba(143, 213, 192, 0.06); stroke: rgba(122, 175, 158, 0.75); stroke-width: 1; }
@@ -563,6 +566,17 @@ __FIG1_KEYFRAMES__
 .pl-q { fill: #e2c27e; font-size: 13px; font-style: italic; }
 .pl-box { fill: rgba(13, 29, 24, 0.9); stroke: rgba(220, 245, 231, 0.24); stroke-width: 0.9; }
 .pl-box-strong { stroke: rgba(121, 227, 225, 0.5); }
+/* Fig. 11: local machine outline, planned (gold) and external (ivory dotted) elements */
+.pl-ol { fill: none; stroke: rgba(143, 240, 234, 0.5); stroke-width: 0.9; stroke-dasharray: 3.3 2.5; }
+.pl-box-dev { stroke: rgba(226, 194, 126, 0.72); stroke-dasharray: 3.3 2.5; }
+.pl-box-ext { stroke: rgba(239, 231, 214, 0.5); stroke-dasharray: 1.4 2.4; }
+.pl-dev { fill: none; stroke: rgba(226, 194, 126, 0.8); stroke-width: 1; stroke-dasharray: 3.3 2.5; }
+.pl-tip-dev { fill: rgba(226, 194, 126, 0.9); }
+.pl-strike { stroke: rgba(239, 231, 214, 0.7); stroke-width: 1; }
+.pl-svg .pl-goldt { fill: rgba(226, 194, 126, 0.92); }
+.pl-svg .pl-caps.pl-goldt { fill: rgba(226, 194, 126, 0.7); }
+.pl-svg .pl-ivt { fill: rgba(239, 231, 214, 0.82); }
+.pl-svg .pl-caps.pl-ivt { fill: rgba(239, 231, 214, 0.58); }
 .pl-grid { stroke: rgba(121, 227, 225, 0.1); stroke-width: 0.7; }
 .pl-track { stroke: rgba(244, 237, 221, 0.9); stroke-width: 1.5; stroke-linecap: round; }
 .pl-track-in { stroke-dasharray: 3 2.4; stroke-opacity: 0.6; }

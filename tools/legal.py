@@ -651,7 +651,7 @@ def page(kind, lang):
 {alts}    <meta property="og:locale" content="{LOCALE[lang]}" />
     <link rel="icon" href="{up}assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="{up}assets/images/favicon-32.png" sizes="32x32" />
-    <link rel="stylesheet" href="{up}styles.css?v=20261111-1" />
+    <link rel="stylesheet" href="{up}styles.css?v=20261129-1" />
     <style>{STYLE}    </style>
   </head>
   <body class="legal">
