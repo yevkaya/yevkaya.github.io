@@ -238,11 +238,12 @@ if (canvas && !reduceMotion) {
     });
   };
 
-  // Particles follow the image's CSS mask: full strength up to 42% of the width, 18% beyond 60%.
-  const fade = (x) => {
+  // Particles follow the image's CSS mask, an ellipse around the upper left corner (radii 120% of the width and
+  // 100% of the height): full strength within 30% of it, 10% beyond 62%, where the figure panels and the light are.
+  const fade = (x, y) => {
     if (!fadeMask) return 1;
-    const f = x / width;
-    return f <= 0.42 ? 1 : f >= 0.6 ? 0.18 : 1 - (0.82 * (f - 0.42)) / 0.18;
+    const f = Math.hypot(x / (1.2 * width), y / height);
+    return f <= 0.3 ? 1 : f >= 0.62 ? 0.1 : 1 - (0.9 * (f - 0.3)) / 0.32;
   };
 
   // A random walk along the drawn edges that never turns straight back; the animation runs it forth and back.
@@ -292,7 +293,7 @@ if (canvas && !reduceMotion) {
       const keyframes = path.map((i, k) => ({
         offset: lengths[k] / total,
         transform: `translate3d(${nodes[i].x.toFixed(1)}px, ${nodes[i].y.toFixed(1)}px, 0)`,
-        opacity: dotOpacity * fade(nodes[i].x),
+        opacity: dotOpacity * fade(nodes[i].x, nodes[i].y),
       }));
       const duration = (total / (10 + Math.random() * 16)) * 1000;   // 10 to 26 px per second
       particle.animation = particle.dot.animate(keyframes, { duration, iterations: Infinity, direction: 'alternate', easing: 'linear' });
@@ -328,7 +329,7 @@ if (canvas && !reduceMotion) {
 
     base.clearRect(0, 0, width, height);
     base.lineWidth = 0.6;
-    base.strokeStyle = 'rgba(85, 203, 200, 0.16)';
+    base.strokeStyle = 'rgba(136, 192, 234, 0.16)';
     nodes.forEach((node) => {
       node.neighbours.forEach((other) => {
         base.beginPath();
@@ -337,7 +338,7 @@ if (canvas && !reduceMotion) {
         base.stroke();
       });
     });
-    base.fillStyle = 'rgba(121, 227, 225, 0.35)';
+    base.fillStyle = 'rgba(144, 196, 236, 0.35)';
     base.beginPath();
     nodes.forEach((node) => {
       base.moveTo(node.x + 1.1, node.y);
@@ -462,30 +463,78 @@ if (canvas && !reduceMotion) {
   if (reduceMotion && !svg.closest('.hero')) { finalState(); setPlaying(false); } else setPlaying(true);
 })();
 
-/* ---------- Home: scale the figure plates so the landing fits one screen on desktop ---------- */
+/* ---------- Home: the landing fits one screen on desktop, without scrolling ---------- */
+// First the figure plates shrink (down to 45%); if the copy above them is still too tall for the window, the whole
+// landing is scaled down evenly (CSS zoom, down to 60%). Once it fits, scrolling is switched off on the home view
+// (class home-fit on <html>), so nothing moves up and down. Only the window size is read.
 (() => {
   const vis = document.querySelector('.hero-theory-visual');
-  if (!vis) return;
+  const grid = document.querySelector('.hero-grid');
+  if (!vis || !grid) return;
+  const root = document.documentElement;
+  const over = () => root.scrollHeight - innerHeight;
   const apply = (z) => {
     if (z >= 0.999) { vis.style.transform = ''; vis.style.marginBottom = ''; return; }
     vis.style.transform = 'scale(' + z.toFixed(4) + ')';
     vis.style.marginBottom = (-vis.offsetHeight * (1 - z)).toFixed(1) + 'px';
   };
   const fit = () => {
+    root.classList.remove('home-fit');
+    grid.style.zoom = '';
     apply(1);
-    if (document.body.dataset.view !== 'home' || innerWidth < 821 || innerHeight < 640) return;
+    if (document.body.dataset.view !== 'home' || innerWidth < 821) return;
     let z = 1;
-    for (let i = 0; i < 8; i++) {
-      const over = document.documentElement.scrollHeight - innerHeight;
-      if (over <= 0) break;
+    for (let i = 0; i < 8 && over() > 0; i++) {
       const h = vis.offsetHeight * z;            // rendered height of the plates
-      z = Math.max(0.3, z * (h - over - 4) / h);
+      z = Math.max(0.45, z * (h - over() - 4) / h);
       apply(z);
+      if (z === 0.45) break;
     }
+    if (over() > 0) {
+      const gh = grid.getBoundingClientRect().height;
+      let k = 1;
+      for (let i = 0; i < 6 && over() > 0 && k > 0.6; i++) {
+        k = Math.max(0.6, k * (gh * k - over() - 4) / (gh * k));
+        grid.style.zoom = k.toFixed(4);
+      }
+    }
+    root.classList.toggle('home-fit', over() <= 1);
   };
   addEventListener('resize', fit);
-  addEventListener('hashchange', () => setTimeout(fit, 50));
+  addEventListener('hashchange', () => { root.classList.remove('home-fit'); setTimeout(fit, 50); });
   addEventListener('load', () => { fit(); [250, 800, 1600].forEach((ms) => setTimeout(fit, ms)); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   fit();
+})();
+
+/* ---------- Glass cards: a light that follows the pointer ---------- */
+// While the pointer moves over a group of cards, each card receives the pointer position in its own coordinates
+// (--mx, --my); the stylesheet draws a gold light along the edge and a pale one across the surface from them, and
+// only applies that where the device has a hovering fine pointer (a CSS media query, nothing is queried here).
+// One rAF-throttled listener per card group; nothing runs while the pointer is elsewhere.
+(() => {
+  document.documentElement.classList.add('spot');
+  document.querySelectorAll('.profile-cards, .project-list').forEach((group) => {
+    const cards = Array.from(group.querySelectorAll('.profile-card, .project'));
+    const reach = 250;                     // the edge light has faded out 238px from its centre (styles.css)
+    const lit = cards.map(() => true);     // true at first, so the first move places the light on every card once
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+    const paint = () => {
+      frame = 0;
+      cards.forEach((card, i) => {
+        const r = card.getBoundingClientRect();
+        const near = Math.max(r.left - x, x - r.right) < reach && Math.max(r.top - y, y - r.bottom) < reach;
+        if (!near && !lit[i]) return;      // out of reach before and now: nothing to repaint
+        lit[i] = near;                     // one last update moves the light off a card the pointer has left
+        card.style.setProperty('--mx', (x - r.left).toFixed(1) + 'px');
+        card.style.setProperty('--my', (y - r.top).toFixed(1) + 'px');
+      });
+    };
+    group.addEventListener('pointermove', (e) => {
+      x = e.clientX; y = e.clientY;
+      if (!frame) frame = requestAnimationFrame(paint);
+    }, { passive: true });
+  });
 })();

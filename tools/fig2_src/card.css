@@ -1,0 +1,100 @@
+/* header tools */
+.f2x .diagram-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.f2x .diagram-header::after { content: none !important; display: none !important; }
+.f2x-tools { margin-left: auto; display: flex; align-items: center; gap: 14px; align-self: center; flex: none; }
+/* fig1.js measures the header and sets one of two states, so that the button always stays on the title row:
+   is-row    everything fits on one line;   is-stack  the subtitle (long in German, or a narrow card) takes a row of its own */
+.f2x .diagram-header.is-row { flex-wrap: nowrap; }
+.f2x .diagram-header.is-row > * { flex: none; width: auto; white-space: nowrap; }
+.f2x .diagram-header.is-stack .f2x-tools { order: 2; }
+.f2x .diagram-header.is-stack .diagram-context { order: 3; flex: 1 1 100%; }
+.f2x-open { appearance: none; display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 7px 11px 7px 9px;
+  border: 1px solid rgba(144, 196, 236, 0.42); border-radius: 6px; background: rgba(144, 196, 236, 0.06); color: #90c4ec; cursor: pointer;
+  font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; line-height: 1;
+  transition: background .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease); }
+.f2x-open svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.f2x-open:hover, .f2x-open:focus-visible { background: #90c4ec; border-color: #90c4ec; color: #0b1620; }
+.f2x-open:focus-visible { outline: 2px solid #90c4ec; outline-offset: 3px; }
+/* ----- Fig. 2, compact card: the holographic dictionary in one picture ----- */
+/* the card's <figure> takes the same margins as the Fig. 1 card (.flux-c2), not the browser's 1em 40px */
+.f2-card { margin: 12px 0 0; container-type: inline-size; }
+@media (min-width: 821px) { .f2-card { margin-top: 10px; } }
+.f2c { position: relative; margin: 0.2cqi 0 0; }
+.f2c-fig { position: relative; }
+.f2c-svg { display: block; width: 100%; height: auto; aspect-ratio: 680 / 262; overflow: visible; }
+.f2c-svg text { font-family: var(--math); }
+.f2c-hits { position: absolute; inset: 0; pointer-events: none; }
+.f2c-hit { position: absolute; appearance: none; margin: 0; padding: 0; border: 0; border-radius: 14px; background: none; cursor: zoom-in; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.f2c-hit:focus-visible { outline: 2px solid #90c4ec; outline-offset: -2px; }
+/* the slab */
+.f2-tl { fill: none; stroke: #b3d6f2; stroke-width: 0.6; }
+.f2-edge { fill: none; stroke: rgba(179, 214, 242, 0.16); stroke-width: 0.8; }
+.f2-pl { stroke: rgba(179, 214, 242, 0.26); stroke-width: 0.8; stroke-linejoin: round; }
+.f2-plg { fill: none; stroke: rgba(179, 214, 242, 0.09); stroke-width: 0.6; }
+.f2-bd { fill: none; stroke: rgba(214, 233, 248, 0.8); stroke-width: 1.2; stroke-linejoin: round; }
+.f2-hor { stroke: rgba(216, 104, 78, 0.5); stroke-width: 0.8; stroke-linejoin: round; }
+.f2-horl { fill: none; stroke: #e07a5f; stroke-width: 1.3; stroke-linejoin: round; }
+/* Wilson loop and its worldsheet */
+.f2-mesh { fill: none; stroke: rgba(178, 214, 242, 0.62); stroke-width: 0.7; }
+.f2-mesh-b { stroke-opacity: 0.22; stroke-dasharray: 2 2.6; }
+.f2-sil { fill: none; stroke: rgba(200, 226, 246, 0.75); stroke-width: 0.9; }
+.f2-loopg { fill: none; stroke: rgba(179, 214, 242, 0.22); stroke-width: 7; stroke-linejoin: round; }
+.f2-loop { fill: none; stroke: #f2f8fd; stroke-width: 1.7; stroke-linejoin: round; }
+.f2-zdot { fill: #dcecf8; }
+/* entangling region and its minimal surface */
+.f2-rtb { fill: rgba(230, 169, 38, 0.2); stroke: rgba(242, 191, 69, 0.85); stroke-width: 0.9; stroke-linejoin: round; }
+.f2-rt { fill: none; stroke: #f2bf45; stroke-width: 1.5; stroke-linejoin: round; }
+.f2-rt-b { stroke-opacity: 0.38; stroke-width: 1; stroke-dasharray: 2.4 2.6; }
+.f2-rtg { fill: none; stroke: rgba(242, 191, 69, 0.34); stroke-width: 0.7; }
+/* local operator and its bulk field */
+.f2-fr { fill: none; stroke: #8ff0ea; stroke-width: 1; }
+.f2-fe { fill: none; stroke: #8ff0ea; stroke-width: 0.8; }
+.f2-op { fill: #f2fffd; stroke: #8ff0ea; stroke-width: 1.2; }
+/* lettering */
+.f2-k { fill: rgba(196, 220, 240, 0.78); font-family: var(--mono) !important; font-size: 7.6px; letter-spacing: 0.16em; }
+.f2-k-dim { fill: rgba(196, 220, 240, 0.5); }
+.f2-k-hor { fill: #e8937c; }
+.f2-ki { font-family: var(--math); font-style: italic; font-size: 10px; letter-spacing: 0; }
+.f2-ks { font-size: 6px; letter-spacing: 0; }
+.f2-t { font-size: 14px; paint-order: stroke; stroke: rgba(11, 22, 33, 0.9); stroke-width: 3px; stroke-linejoin: round; }
+.f2-t-w { fill: #f2f8fd; } .f2-t-r { fill: #f5c552; } .f2-t-f { fill: #a9f5f0; } .f2-t-s5 { fill: rgba(214, 228, 240, 0.85); font-size: 13px; }
+.f2-ts { font-size: 9.5px; }
+.f2-ax { fill: none; stroke: rgba(179, 214, 242, 0.45); stroke-width: 0.9; }
+.f2-axh { fill: none; stroke: rgba(179, 214, 242, 0.6); stroke-width: 0.9; stroke-linejoin: round; }
+.f2-axk { fill: rgba(196, 220, 240, 0.6); font-family: var(--mono) !important; font-size: 7.4px; letter-spacing: 0.14em; }
+.f2-axz { fill: rgba(214, 233, 248, 0.85); font-size: 13px; font-style: italic; }
+.f2-s5 { fill: rgba(179, 214, 242, 0.05); stroke: rgba(196, 220, 240, 0.7); stroke-width: 0.9; }
+.f2-s5m { fill: none; stroke: rgba(196, 220, 240, 0.3); stroke-width: 0.6; }
+/* hover: one entry of the dictionary comes forward */
+.f2o, .f2-hor, .f2-horl, .f2-k-hor { transition: opacity .35s var(--ease); }
+.f2c-spot { opacity: 0; pointer-events: none; transition: opacity .4s var(--ease); }
+.f2c[data-hot] .f2o { opacity: 0.32; }
+.f2c[data-hot="w"] .f2o-w, .f2c[data-hot="f"] .f2o-f, .f2c[data-hot="r"] .f2o-r { opacity: 1; }
+.f2c[data-hot="w"] .f2c-spot[data-k="w"], .f2c[data-hot="f"] .f2c-spot[data-k="f"], .f2c[data-hot="r"] .f2c-spot[data-k="r"] { opacity: 1; }
+.f2c[data-hot="t"] .f2o { opacity: 0.4; }
+/* the dictionary below the picture */
+.f2c-dict { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9cqi 1.4cqi; margin-top: 1.2cqi; }
+.f2c-dc { appearance: none; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; column-gap: 0.7em; row-gap: 0.18em; margin: 0;
+  padding: 0.5em 0.7em 0.55em 0.65em; border: 1px solid rgba(236, 239, 244, 0.06); border-radius: 8px; background: rgba(6, 13, 20, 0.35); color: inherit; text-align: left; cursor: zoom-in;
+  font-size: clamp(9px, 1.72cqi, 12.5px); transition: background .25s, border-color .25s, opacity .3s; }
+.f2c-dc .f2c-sw { grid-row: 1; } .f2c-dc .f2c-pair { grid-column: 2; grid-row: 1; } .f2c-dc .f2c-f { grid-column: 2; grid-row: 2; }
+.f2c-dc:hover, .f2c-dc:focus-visible { background: rgba(144, 196, 236, 0.09); border-color: rgba(144, 196, 236, 0.3); }
+.f2c-dc:focus-visible { outline: 2px solid #90c4ec; outline-offset: 2px; }
+.f2c[data-hot] .f2c-dc { opacity: 0.55; }
+.f2c[data-hot="w"] .f2c-dc[data-k="w"], .f2c[data-hot="f"] .f2c-dc[data-k="f"], .f2c[data-hot="r"] .f2c-dc[data-k="r"], .f2c[data-hot="t"] .f2c-dc[data-k="t"] { opacity: 1; }
+.f2c-sw { width: 0.62em; height: 0.62em; border-radius: 50%; }
+.f2c-sw-w { background: #f2f8fd; box-shadow: 0 0 0 3px rgba(179, 214, 242, 0.18); }
+.f2c-sw-f { background: #8ff0ea; box-shadow: 0 0 0 3px rgba(143, 240, 234, 0.16); }
+.f2c-sw-r { background: #f2bf45; box-shadow: 0 0 0 3px rgba(230, 169, 38, 0.18); }
+.f2c-sw-t { background: #e07a5f; box-shadow: 0 0 0 3px rgba(216, 104, 78, 0.2); }
+.f2c-pair { min-width: 0; color: #e8edf2; font-family: var(--display); font-size: 1.12em; font-weight: 500; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.f2c-eq { margin: 0 0.4em; color: rgba(144, 196, 236, 0.75); font-family: var(--math); }
+.f2c-f { color: rgba(214, 230, 243, 0.66); font-family: var(--math); font-size: 0.98em; white-space: nowrap; }
+.f2c-f sub, .f2c-f sup, .f2c-par sub, .f2c-par sup { font-size: 0.72em; line-height: 0; }
+.f2c-f sup sub { font-size: 0.85em; }
+.f2c-par { margin: 0.95cqi 0 0; color: rgba(214, 230, 243, 0.72); font-family: var(--math); font-size: clamp(9.5px, 1.75cqi, 13px); text-align: center; white-space: nowrap; }
+@container (max-width: 520px) {
+  .f2-t { font-size: 18px; } .f2-k { font-size: 9.5px; } .f2-ki { font-size: 12.5px; } .f2-axk { font-size: 9px; } .f2-axz { font-size: 16px; }
+  .f2c-dict { grid-template-columns: 1fr; }
+  .f2c-par { white-space: normal; }
+}

@@ -145,7 +145,7 @@ def switcher(cur):
         cls = ' aria-current="page"' if code == cur else ""
         items.append(f'<a href="{href}" lang="{code}" hreflang="{code}"{cls}>{code.upper()}</a>')
     label = {"en": "Language", "tr": "Dil", "de": "Sprache"}[cur]
-    return f'<div class="lang-switch" aria-label="{label}">' + "".join(items) + "</div>"
+    return f'<div class="lang-switch" role="group" aria-label="{label}">' + "".join(items) + "</div>"
 
 
 def hreflang_block():

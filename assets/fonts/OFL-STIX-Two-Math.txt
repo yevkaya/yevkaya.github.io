@@ -1,4 +1,8 @@
-Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts)
+Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts), with Reserved Font Name "TM Math".
+STIX Fonts™ is a trademark of The Institute of Electrical and Electronics Engineers, Inc.
+
+stix-two-math-subset.woff2 is a subset of STIX Two Math 2.12 (only the glyphs this site sets in its formulas),
+converted to WOFF2; it keeps the original font name, which is not a Reserved Font Name.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

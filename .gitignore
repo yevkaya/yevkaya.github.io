@@ -5,3 +5,16 @@ Projeler/
 .DS_Store
 Thumbs.db
 *.swp
+
+# Teslim paketleri ve ajan çıktıları: sitede kullanılan logo dosyaları assets/images/logo/ altındadır,
+# paketin tamamı (broşür, banner'lar) ve "Claude outputs" klasörü yayına girmemeli
+yevkaya-logo.zip
+Claude outputs/
+
+# Çalışma kopyaları: tez PDF'i ve makale PDF'leri yayına girmemeli (tam metin yalnızca talep üzerine).
+# Yalnızca kök dizindeki PDF'ler; özgeçmiş assets/documents/ altında izlenmeye devam eder.
+/*.pdf
+
+# Python önbelleği: .pyc dosyaları makinedeki tam dosya yolunu içerir, yayına girmemeli
+__pycache__/
+*.pyc

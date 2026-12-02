@@ -29,7 +29,7 @@ def rishon_pts(lid):
 out = []
 # defs: soft glow for the string
 out.append('<defs><filter id="fz-blur" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>'
-           '<radialGradient id="fz-flash"><stop offset="0" stop-color="#d8fff6" stop-opacity=".9"/><stop offset="1" stop-color="#79e3e1" stop-opacity="0"/></radialGradient></defs>')
+           '<radialGradient id="fz-flash"><stop offset="0" stop-color="#e5f9ff" stop-opacity=".9"/><stop offset="1" stop-color="#90c4ec" stop-opacity="0"/></radialGradient></defs>')
 
 # phase indicator
 out.append('<g class="fz-phases">'

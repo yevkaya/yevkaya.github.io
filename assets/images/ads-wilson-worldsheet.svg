@@ -7,32 +7,32 @@
 <defs>
 <clipPath id="ads-clip-f"><rect id="ads-clip-fr" x="0" y="0" width="640" height="400"/></clipPath>
 <clipPath id="ads-clip-b"><rect id="ads-clip-br" x="0" y="0" width="640" height="400"/></clipPath>
-<linearGradient id="sheet" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#bdeee0" stop-opacity=".018"/><stop offset=".45" stop-color="#78cdbd" stop-opacity=".13"/><stop offset="1" stop-color="#289a90" stop-opacity=".05"/></linearGradient>
-<marker id="arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L6 4L1 7" fill="none" stroke="#a0c6b7" stroke-width="1"/></marker>
+<linearGradient id="sheet" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#cce7ff" stop-opacity=".018"/><stop offset=".45" stop-color="#95c3e7" stop-opacity=".13"/><stop offset="1" stop-color="#5990b7" stop-opacity=".05"/></linearGradient>
+<marker id="arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L6 4L1 7" fill="none" stroke="#aac1d4" stroke-width="1"/></marker>
 </defs>
 <style>
-text{font-family:"Times New Roman",Times,serif;fill:#c7ddd1;font-size:18px}
-.secondary{fill:#94b3a3;font-size:16px}.math{font-style:italic}.plane{fill:#8fd5c0;fill-opacity:.025;stroke:#7aaf9e;stroke-opacity:.35;stroke-width:.9}
-.slice{fill:none;stroke:#8ff0ea;stroke-opacity:.8;stroke-width:1;stroke-dasharray:3 4}
-.zdot{fill:#8ff0ea;fill-opacity:.95;stroke:#8ff0ea;stroke-opacity:.25;stroke-width:4}
-.result{fill:#d5f8e9;fill-opacity:0;font-size:17px;font-style:italic}
-.plane-grid{fill:none;stroke:#7aaf9e;stroke-opacity:.14;stroke-width:.65}
-.outline{fill:url(#sheet);stroke:#91d1bc;stroke-opacity:.5;stroke-width:.95}
-.mesh-front{fill:none;stroke:#96d8c5;stroke-opacity:.63;stroke-width:.85}
-.mesh-back{fill:none;stroke:#96d8c5;stroke-opacity:.19;stroke-width:.65;stroke-dasharray:2.4 3.8}
-.contour{fill:none;stroke:#d5f8e9;stroke-width:1.65}
-.guide{fill:none;stroke:#8fb3a4;stroke-opacity:.7;stroke-width:.8}
-.cap{font-family:var(--mono);font-size:11px;letter-spacing:.16em;fill:#8ff0ea;fill-opacity:.88}
+text{font-family:"Times New Roman",Times,serif;fill:#d4d8dc;font-size:18px}
+.secondary{fill:#9aafc0;font-size:16px}.math{font-style:italic}.plane{fill:#a3cced;fill-opacity:.025;stroke:#89a8c2;stroke-opacity:.35;stroke-width:.9}
+.slice{fill:none;stroke:#b3d6f2;stroke-opacity:.8;stroke-width:1;stroke-dasharray:3 4}
+.zdot{fill:#b3d6f2;fill-opacity:.95;stroke:#b3d6f2;stroke-opacity:.25;stroke-width:4}
+.result{fill:#def3ff;fill-opacity:0;font-size:17px;font-style:italic}
+.plane-grid{fill:none;stroke:#89a8c2;stroke-opacity:.14;stroke-width:.65}
+.outline{fill:url(#sheet);stroke:#a3c9e8;stroke-opacity:.5;stroke-width:.95}
+.mesh-front{fill:none;stroke:#aad0ee;stroke-opacity:.63;stroke-width:.85}
+.mesh-back{fill:none;stroke:#aad0ee;stroke-opacity:.19;stroke-width:.65;stroke-dasharray:2.4 3.8}
+.contour{fill:none;stroke:#def3ff;stroke-width:1.65}
+.guide{fill:none;stroke:#98aec1;stroke-opacity:.7;stroke-width:.8}
+.cap{font-family:var(--mono);font-size:11px;letter-spacing:.16em;fill:#b3d6f2;fill-opacity:.88}
 .capm{font-family:var(--math);font-size:15px;font-style:italic;letter-spacing:0}
-.caps{font-size:14px;font-style:italic;fill:#8ff0ea;fill-opacity:.62}
-.axis{font-family:var(--mono);font-size:11px;letter-spacing:.12em;fill:#a0c6b7}
-.lead{fill:none;stroke:#8ff0ea;stroke-opacity:.45;stroke-width:.8}
-.ldot{fill:#8ff0ea;fill-opacity:.85}
-.radial{fill:none;stroke:#a0c6b7;stroke-width:1}
-.relation{fill:#b8d8c9;font-size:21px;font-style:italic}
+.caps{font-size:14px;font-style:italic;fill:#b3d6f2;fill-opacity:.62}
+.axis{font-family:var(--mono);font-size:11px;letter-spacing:.12em;fill:#aac1d4}
+.lead{fill:none;stroke:#b3d6f2;stroke-opacity:.45;stroke-width:.8}
+.ldot{fill:#b3d6f2;fill-opacity:.85}
+.radial{fill:none;stroke:#aac1d4;stroke-width:1}
+.relation{fill:#c0d3e5;font-size:21px;font-style:italic}
 .sup{font-size:11px;baseline-shift:super}.sub{font-size:12px;baseline-shift:sub}
-.s5{fill:#8fd5c0;fill-opacity:.05;stroke:#91d1bc;stroke-opacity:.75;stroke-width:1}
-.s5-mesh{fill:none;stroke:#96d8c5;stroke-opacity:.55;stroke-width:.8}.s5-back{stroke-opacity:.2;stroke-dasharray:2.2 3}
+.s5{fill:#a3cced;fill-opacity:.05;stroke:#a3c9e8;stroke-opacity:.75;stroke-width:1}
+.s5-mesh{fill:none;stroke:#aad0ee;stroke-opacity:.55;stroke-width:.8}.s5-back{stroke-opacity:.2;stroke-dasharray:2.2 3}
 </style>
 <path class="plane" d="M36.72 194.12L163.60 81.88L567.28 81.88L440.40 194.12Z"/>
 <path class="plane-grid" d="M134.16 194.12L261.04 81.88M238.56 194.12L365.44 81.88M342.96 194.12L469.84 81.88M68.96 165.60L472.64 165.60M100.16 138.00L503.84 138.00M131.36 110.40L535.04 110.40"/>
