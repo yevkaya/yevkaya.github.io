@@ -1178,16 +1178,18 @@ body.night { background: #0a141d; }
 .hero-quote-mark { color: var(--gold); font-style: normal; }
 .hero-quote-mark:first-child { margin-right: 0.06em; }
 .hero-quote-mark:last-child { margin-left: 0.04em; }
-/* below the quote: Atatürk's name, set upright in the site's label style */
+/* below the quote: Atatürk's name, upright in the quote's typeface, after a gold em dash */
 .hero-quote figcaption { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; margin-top: 10px; }
-.hero-quote-name { color: var(--gold); font-family: var(--mono); font-size: 0.6rem; font-style: normal;
-  font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; white-space: nowrap; }
+.hero-quote-name { color: #d9c9a6; font-family: var(--display); font-size: clamp(1.02rem, 3.9vw, 1.16rem); font-style: normal;
+  font-weight: 500; letter-spacing: 0.045em; line-height: 1.2; white-space: nowrap; }
+.hero-quote-name::before { margin-right: 0.4em; color: var(--gold); content: "\2014"; }
 @media (max-width: 820px) { .hero-quote figcaption { align-items: flex-start; } }
 @media (min-width: 821px) and (max-width: 1179px) {
   /* not enough width beside the title: one line under the buttons, right-aligned, signed below */
   .hero-copy { grid-template-areas: "eyebrow status" "title title" "intro intro" "actions actions" "quote quote"; }
   .hero-quote { grid-area: quote; justify-self: end; margin: 12px 0 0; text-align: right; }
   .hero-quote p { font-size: 1.3rem; white-space: nowrap; }
+  .hero-quote-name { font-size: 1.02rem; }
 }
 @media (min-width: 1180px) {
   .hero-copy { grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(36px, 3vw, 64px);
@@ -1198,6 +1200,7 @@ body.night { background: #0a141d; }
   .hero-quote p { font-size: clamp(1.45rem, 1.75vw, 2.1rem); white-space: nowrap; }
   /* the signature hangs below the quote without taking room in the grid */
   .hero-quote figcaption { position: absolute; top: calc(100% + 6px); right: 0; margin: 0; }
+  .hero-quote-name { font-size: clamp(1.05rem, 1.16vw, 1.4rem); }
   .hero-intro { max-width: min(calc(100% - 360px), 108ch); }
 }
 /* the landing fits the window (script.js): no scrolling on the home view */

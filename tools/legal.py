@@ -651,7 +651,7 @@ def page(kind, lang):
     <link rel="icon" href="{up}assets/images/favicon.svg?v=3" type="image/svg+xml" />
     <link rel="icon" href="{up}assets/images/favicon-32.png?v=3" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="{up}assets/images/apple-touch-icon.png?v=3" />
-    <link rel="stylesheet" href="{up}styles.css?v=20261209-1" />
+    <link rel="stylesheet" href="{up}styles.css?v=20261209-2" />
     <style>{STYLE}    </style>
   </head>
   <body class="legal">
