@@ -18,3 +18,6 @@ Claude outputs/
 # Python önbelleği: .pyc dosyaları makinedeki tam dosya yolunu içerir, yayına girmemeli
 __pycache__/
 *.pyc
+
+# Referans önizlemeler (yalnızca yerel)
+fig1/

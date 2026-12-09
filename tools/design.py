@@ -1178,10 +1178,8 @@ body.night { background: #0a141d; }
 .hero-quote-mark { color: var(--gold); font-style: normal; }
 .hero-quote-mark:first-child { margin-right: 0.06em; }
 .hero-quote-mark:last-child { margin-left: 0.04em; }
-/* below the quote: Atatürk's signature (assets/images/ataturk-imza.svg, vector, in the lockup's ivory) and his name
-   set upright beneath it in the site's label style */
+/* below the quote: Atatürk's name, set upright in the site's label style */
 .hero-quote figcaption { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; margin-top: 10px; }
-.hero-quote-sig { display: block; width: auto; height: 40px; max-width: none; opacity: 0.92; }
 .hero-quote-name { color: var(--gold); font-family: var(--mono); font-size: 0.6rem; font-style: normal;
   font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; white-space: nowrap; }
 @media (max-width: 820px) { .hero-quote figcaption { align-items: flex-start; } }
@@ -1200,7 +1198,6 @@ body.night { background: #0a141d; }
   .hero-quote p { font-size: clamp(1.45rem, 1.75vw, 2.1rem); white-space: nowrap; }
   /* the signature hangs below the quote without taking room in the grid */
   .hero-quote figcaption { position: absolute; top: calc(100% + 6px); right: 0; margin: 0; }
-  .hero-quote-sig { height: clamp(34px, 2.9vw, 52px); }
   .hero-intro { max-width: min(calc(100% - 360px), 108ch); }
 }
 /* the landing fits the window (script.js): no scrolling on the home view */
